@@ -1,0 +1,1 @@
+C0001|Yossi|Cohen|yossi@example.com|0501234567|439.0|Herzl|Haifa|12345

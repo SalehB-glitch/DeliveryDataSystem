@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AdminLoginController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+    
+    <Label text="כניסת מנהל מערכת">
+        <font>
+            <Font name="System Bold" size="20.0" />
+        </font>
+    </Label>
+    
+    <TextField fx:id="txtUsername" maxWidth="200.0" promptText="שם משתמש" />
+    
+    <PasswordField fx:id="txtPassword" maxWidth="200.0" promptText="סיסמה" />
+    
+    <Label fx:id="lblError" textFill="RED" />
+    
+    <Button maxWidth="200.0" onAction="#handleLogin" text="התחבר" />
+    
+    <Button maxWidth="200.0" onAction="#handleBack" text="חזור למסך פתיחה" />
+</VBox>

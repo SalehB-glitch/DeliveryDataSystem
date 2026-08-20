@@ -1,0 +1,8 @@
+package admin;
+import model.HasCodeField;
+public class Admin implements HasCodeField {protected final String firstName;protected String username,password;protected final String code;private static int count=0;
+ public Admin(String firstName,String username,String password){this(generateCode(),firstName,username,password);} public Admin(String code,String firstName,String username,String password){if(code==null||firstName==null||firstName.trim().isEmpty()||username==null||username.trim().isEmpty()||password==null||password.trim().isEmpty())throw new IllegalArgumentException("Invalid admin data");this.code=code;this.firstName=firstName;this.username=username;this.password=password;sync(code);}
+ private static String generateCode(){return String.format("Ad%04d",++count);}private static void sync(String c){try{if(c.startsWith("Ad"))count=Math.max(count,Integer.parseInt(c.substring(2)));}catch(Exception ignored){}}
+ public String getFirstName(){return firstName;}public String getUsername(){return username;}public String getPassword(){return password;}public String getCode(){return code;}public void setUsername(String v){if(v==null||v.trim().isEmpty())throw new IllegalArgumentException("Username cannot be empty");username=v.trim();}public void setPassword(String v){if(v==null||v.trim().isEmpty())throw new IllegalArgumentException("Password cannot be empty");password=v;}
+ public String toString(){return "Admin\n  Code: "+code+"\n  Name: "+firstName+"\n  Username: "+username;} public boolean equals(Object o){return o instanceof Admin&&username.equals(((Admin)o).username);}public int hashCode(){return username.hashCode();}
+}

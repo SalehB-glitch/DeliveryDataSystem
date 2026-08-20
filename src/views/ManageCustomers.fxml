@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ManageCustomersController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="ניהול לקוחות">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <TableView fx:id="tblCustomers" prefHeight="200.0" prefWidth="700.0">
+        <columns>
+            <TableColumn fx:id="colCode" prefWidth="80.0" text="קוד לקוח" />
+            <TableColumn fx:id="colFirstName" prefWidth="100.0" text="שם פרטי" />
+            <TableColumn fx:id="colLastName" prefWidth="100.0" text="שם משפחה" />
+            <TableColumn fx:id="colEmail" prefWidth="140.0" text="אימייל" />
+            <TableColumn fx:id="colPhone" prefWidth="100.0" text="טלפון" />
+            <TableColumn fx:id="colBalance" prefWidth="80.0" text="יתרה" />
+        </columns>
+    </TableView>
+
+    <Label text="הוספת לקוח חדש" underline="true" />
+    <GridPane alignment="CENTER" hgap="10.0" vgap="10.0">
+        <Label text="שם פרטי:" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+        <TextField fx:id="txtFirstName" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+        <Label text="שם משפחה:" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+        <TextField fx:id="txtLastName" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+
+        <Label text="אימייל:" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+        <TextField fx:id="txtEmail" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+
+        <Label text="טלפון:" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="txtPhone" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        
+        <Label text="רחוב:" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+        <TextField fx:id="txtStreet" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+        
+        <Label text="עיר:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <TextField fx:id="txtCity" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        
+        <Label text="מיקוד:" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+        <TextField fx:id="txtZipCode" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+    </GridPane>
+    <Button onAction="#handleAddCustomer" text="הוסף לקוח" />
+
+    <HBox alignment="CENTER" spacing="15.0" style="-fx-border-color: lightgray; -fx-padding: 10;">
+        <VBox alignment="CENTER" spacing="5.0">
+            <TextField fx:id="txtSearchCode" promptText="הזן קוד לקוח (למשל C0001)" />
+            <Button onAction="#handleSearchCustomer" text="חפש לקוח לפי קוד" />
+        </VBox>
+        
+        <VBox alignment="CENTER" spacing="5.0">
+            <TextField fx:id="txtAmount" promptText="הזן סכום" />
+            <HBox spacing="5.0">
+                <Button onAction="#handleDeposit" text="טען כסף" textFill="#228b22" />
+                <Button onAction="#handleWithdraw" text="משוך כסף" textFill="RED" />
+            </HBox>
+        </VBox>
+        
+        <Button onAction="#handleShowOrders" text="הצג הזמנות של הלקוח הנבחר" />
+    </HBox>
+
+    <Label fx:id="lblMessage" textFill="BLUE">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+
+    <Button onAction="#handleBack" text="חזור למסך מנהל" />
+</VBox>
